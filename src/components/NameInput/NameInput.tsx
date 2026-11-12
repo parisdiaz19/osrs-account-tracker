@@ -1,0 +1,27 @@
+import Form from "next/form";
+
+type NameInputProps = {
+  defaultValue?: string;
+};
+
+export const NameInput = ({ defaultValue }: NameInputProps) => {
+  return (
+    <Form action="/" className="flex max-w-sm flex-col gap-3">
+      <input
+        id="player"
+        name="player"
+        type="text"
+        defaultValue={defaultValue}
+        placeholder="Enter your osrs username"
+        required
+        className="rounded border border-stone-highlight bg-stone px-3 py-2"
+      />
+      <button
+        type="submit"
+        className="rounded bg-gold px-4 py-2 font-medium text-black hover:bg-yellow"
+      >
+        Look up player
+      </button>
+    </Form>
+  );
+};
