@@ -1,13 +1,12 @@
-import { SkillCardProps } from "./SkillCard.types";
+import type { SkillCardProps } from "./SkillCard.types";
 
-export const SkillCard = ({ name, level, xp }: SkillCardProps) => {
+export const SkillCard = ({ name, rank, level, xp }: SkillCardProps) => {
   return (
-    <div className="p-3.5 border rounded-md border-stone-highlight bg-panel">
-      <p>{name}</p>
-      <p>{level}</p>
-      <p>{xp}</p>
-    </div>
+    <tr className="border-b border-stone-highlight bg-panel">
+      <td className="p-3.5">{name}</td>
+      <td className="p-3.5 text-right tabular-nums">{rank.toLocaleString()}</td>
+      <td className="p-3.5 text-right tabular-nums">{level}</td>
+      <td className="p-3.5 text-right tabular-nums">{xp.toLocaleString()}</td>
+    </tr>
   );
 };
-
-export default SkillCard;

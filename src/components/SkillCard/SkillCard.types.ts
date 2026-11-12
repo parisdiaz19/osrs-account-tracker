@@ -3,6 +3,7 @@ export interface SkillCardProps {
   name: string;
   /* The level of the player */
   level: number;
+  rank: number;
   /* The amount of xp the player has */
   xp: number;
 }

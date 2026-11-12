@@ -6,7 +6,10 @@ type NameInputProps = {
 
 export const NameInput = ({ defaultValue }: NameInputProps) => {
   return (
-    <Form action="/" className="flex max-w-sm flex-col gap-3">
+    <Form
+      action="/"
+      className="flex justify-center m-auto max-w-sm flex-col gap-3"
+    >
       <input
         id="player"
         name="player"
