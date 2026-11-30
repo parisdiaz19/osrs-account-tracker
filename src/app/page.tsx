@@ -1,15 +1,15 @@
-import { NameInput } from "@/components/NameInput";
-import { PlayerContainer } from "@/containers";
-import { AppProvider } from "./context/AppContext/AppContext";
-import { getHiscores } from "@/lib";
+import { Suspense } from "react";
+import { NameInput, Spinner } from "@/components";
+import { PlayerResults } from "@/containers";
+import { isMode } from "@/lib";
 
 type HomeProps = {
-  searchParams: Promise<{ player?: string }>;
+  searchParams: Promise<{ player?: string; mode?: string }>;
 };
 
 export default async function Home({ searchParams }: HomeProps) {
-  const { player } = await searchParams;
-  const hiscores = player ? await getHiscores(player).catch(() => null) : null;
+  const { player, mode: modeParam } = await searchParams;
+  const mode = isMode(modeParam) ? modeParam : "regular";
 
   return (
     <main className="flex flex-col gap-6 p-4">
@@ -17,15 +17,19 @@ export default async function Home({ searchParams }: HomeProps) {
         <h1>Welcome to the OSRS Player Tracker</h1>
         <p>Enter your username below to get started!</p>
       </div>
-      <NameInput defaultValue={player} />
-      {player && !hiscores && (
-        <p className="text-danger">No hiscores found for {player}.</p>
-      )}
+      <NameInput defaultValue={player} defaultMode={mode} />
 
-      {player && hiscores && (
-        <AppProvider username={player} hiscores={hiscores}>
-          <PlayerContainer />
-        </AppProvider>
+      {player && (
+        <Suspense
+          key={`${player}-${mode}`}
+          fallback={
+            <div className="flex justify-center">
+              <Spinner />
+            </div>
+          }
+        >
+          <PlayerResults player={player} mode={mode} />
+        </Suspense>
       )}
     </main>
   );

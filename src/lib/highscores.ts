@@ -1,25 +1,8 @@
-const IRONMAN_URL =
-  "https://secure.runescape.com/m=hiscore_oldschool_ironman/index_lite.json";
+import { BASE_URL, Mode, MODES } from "./constants";
+import { Hiscores } from "./types/highscores.types";
 
-export type Skill = {
-  id: number;
-  name: string;
-  rank: number;
-  level: number;
-  xp: number;
-};
-
-export type Activity = {
-  id: number;
-  name: string;
-  rank: number;
-  score: number;
-};
-
-export type Hiscores = {
-  skills: Skill[];
-  activities: Activity[];
-};
+export const isMode = (value: unknown): value is Mode =>
+  MODES.some((mode) => mode.value === value);
 
 const fetchJson = async <Data>(
   url: string,
@@ -34,8 +17,12 @@ const fetchJson = async <Data>(
   return res.json() as Promise<Data>;
 };
 
-export const getHiscores = (username: string): Promise<Hiscores> => {
-  const url = `${IRONMAN_URL}?player=${encodeURIComponent(username)}`;
+export const getHiscores = (
+  username: string,
+  mode: Mode = "regular",
+): Promise<Hiscores> => {
+  const { path } = MODES.find((m) => m.value === mode) ?? MODES[0];
+  const url = `${BASE_URL}/m=${path}/index_lite.json?player=${encodeURIComponent(username)}`;
 
   // Cache for 5 minutes so page reloads don't hit Jagex every time.
   return fetchJson<Hiscores>(url, { next: { revalidate: 300 } });
