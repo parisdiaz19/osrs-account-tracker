@@ -27,3 +27,39 @@ export const getHiscores = (
   // Cache for 5 minutes so page reloads don't hit Jagex every time.
   return fetchJson<Hiscores>(url, { next: { revalidate: 300 } });
 };
+
+// Most specific first. Use whatever your Mode values are actually called
+const IRON_PRIORITY: Mode[] = ["hardcore", "ultimate", "ironman"];
+
+// Adjust to match your Hiscores type
+const getOverallXp = (hiscores: Hiscores) => hiscores.skills[0].xp;
+
+export type DetectedAccount = { mode: Mode; hiscores: Hiscores };
+
+export const detectMode = async (
+  username: string,
+): Promise<DetectedAccount | null> => {
+  // 1. Regular board = the real, current XP. Not there means the player doesn't exist
+  const regular = await getHiscores(username, "regular").catch(() => null);
+  if (!regular) return null;
+
+  // 2. Check all iron boards at once. A 404 becomes "rejected" instead of crashing
+  const ironResults = await Promise.allSettled(
+    IRON_PRIORITY.map((mode) => getHiscores(username, mode)),
+  );
+
+  // 3. First iron board whose XP matches regular is the current mode
+  for (let i = 0; i < IRON_PRIORITY.length; i++) {
+    const result = ironResults[i];
+
+    if (
+      result.status === "fulfilled" &&
+      getOverallXp(result.value) === getOverallXp(regular)
+    ) {
+      return { name: username, mode: IRON_PRIORITY[i], hiscores: regular };
+    }
+  }
+
+  // 4. No match → regular account (or a de-ironed one)
+  return { mode: "regular", hiscores: regular };
+};

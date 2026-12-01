@@ -1,21 +1,23 @@
 import { AppProvider } from "@/app/context";
-import { getHiscores } from "@/lib";
+import { detectMode } from "@/lib";
 import { after } from "next/server";
-import { getGains, saveSnapshot } from "@/db/snapshot";
+import { saveSnapshot } from "@/db/snapshot";
 import { PlayerContainer } from "../PlayerContainer";
-import { Mode } from "@/lib/constants";
 
 type PlayerResultsProps = {
   player: string;
-  mode: Mode;
 };
 
-export const PlayerResults = async ({ player, mode }: PlayerResultsProps) => {
-  const hiscores = await getHiscores(player, mode).catch(() => null);
+export const PlayerResults = async ({ player }: PlayerResultsProps) => {
+  const result = await detectMode(player);
 
-  if (!hiscores) {
+  // Check if result is invalid or not existing
+  if (!result) {
     return <p className="m-auto">No hiscores found for {player}.</p>;
   }
+
+  // Destructure mode and hiscores from the result
+  const { mode, hiscores } = result;
 
   after(() =>
     saveSnapshot(player, mode, hiscores).catch((error) =>
@@ -24,7 +26,7 @@ export const PlayerResults = async ({ player, mode }: PlayerResultsProps) => {
   );
 
   return (
-    <AppProvider username={player} hiscores={hiscores}>
+    <AppProvider username={player} mode={mode} hiscores={hiscores}>
       <PlayerContainer />
     </AppProvider>
   );

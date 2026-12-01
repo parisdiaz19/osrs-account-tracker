@@ -27,23 +27,6 @@ export const NameInput = ({
         required
         className="rounded border border-stone-highlight bg-stone px-3 py-2"
       />
-      <fieldset className="flex flex-row gap-5.5">
-        <legend className="sr-only">Account type</legend>
-        {MODES.map(({ value, label }) => (
-          <label key={value} className="flex items-center gap-1.5">
-            {value !== "regular" && (
-              <img src={`/icons/${value}.png`} width={20} height={20} />
-            )}
-            <input
-              type="radio"
-              name="mode"
-              value={value}
-              defaultChecked={value === defaultMode}
-            />
-            <span>{label}</span>
-          </label>
-        ))}
-      </fieldset>
       <button
         type="submit"
         className="rounded bg-gold px-4 py-2 font-medium text-black hover:bg-yellow"
