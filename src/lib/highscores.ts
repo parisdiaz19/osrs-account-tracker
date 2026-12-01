@@ -34,7 +34,7 @@ const IRON_PRIORITY: Mode[] = ["hardcore", "ultimate", "ironman"];
 // Adjust to match your Hiscores type
 const getOverallXp = (hiscores: Hiscores) => hiscores.skills[0].xp;
 
-export type DetectedAccount = { mode: Mode; hiscores: Hiscores };
+export type DetectedAccount = { name: string; mode: Mode; hiscores: Hiscores };
 
 export const detectMode = async (
   username: string,
@@ -61,5 +61,5 @@ export const detectMode = async (
   }
 
   // 4. No match → regular account (or a de-ironed one)
-  return { mode: "regular", hiscores: regular };
+  return { name: username, mode: "regular", hiscores: regular };
 };
