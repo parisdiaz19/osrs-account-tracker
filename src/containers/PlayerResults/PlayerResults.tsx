@@ -26,7 +26,7 @@ export const PlayerResults = async ({ player }: PlayerResultsProps) => {
   );
 
   return (
-    <AppProvider username={player} mode={mode} hiscores={hiscores}>
+    <AppProvider name={player} mode={mode} hiscores={hiscores}>
       <PlayerContainer />
     </AppProvider>
   );

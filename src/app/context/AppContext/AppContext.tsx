@@ -5,14 +5,14 @@ import { AppContextValue, AppProviderProps } from "./AppContext.types";
 const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider = ({
-  username,
+  name,
   mode,
   hiscores,
   children,
 }: AppProviderProps) => {
   const value = useMemo(
-    () => ({ username, mode, hiscores }),
-    [username, mode, hiscores],
+    () => ({ name, mode, hiscores }),
+    [name, mode, hiscores],
   );
 
   return <AppContext value={value}>{children}</AppContext>;

@@ -2,7 +2,7 @@ import { DetectedAccount } from "@/lib";
 import { ReactNode } from "react";
 
 export type AppContextValue = DetectedAccount & {
-  username: string;
+  name: string;
 };
 
 export type AppProviderProps = AppContextValue & {

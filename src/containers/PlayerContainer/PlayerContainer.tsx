@@ -6,7 +6,7 @@ import { SkillCard } from "@/components/SkillCard";
 import { isClue } from "@/lib/constants";
 
 export const PlayerContainer = () => {
-  const { hiscores, mode, username } = useAppContext();
+  const { hiscores, mode, name } = useAppContext();
 
   const rankedActivities = hiscores.activities.filter(
     (activity) => activity.score > 0 && !isClue(activity.name),
@@ -18,7 +18,7 @@ export const PlayerContainer = () => {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 sm:gap-8">
-      <PlayerHeader username={username} mode={mode} hiscores={hiscores} />
+      <PlayerHeader username={name} mode={mode} hiscores={hiscores} />
       <HiscoreTable
         caption="Skills"
         columns={["Skill", "Rank", "Level", "XP", "Progress to Next Level"]}
