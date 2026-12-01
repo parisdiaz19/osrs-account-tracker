@@ -1,9 +1,8 @@
-import { Hiscores } from "@/lib";
+import { DetectedAccount } from "@/lib";
 import { ReactNode } from "react";
 
-export type AppContextValue = {
+export type AppContextValue = DetectedAccount & {
   username: string;
-  hiscores: Hiscores;
 };
 
 export type AppProviderProps = AppContextValue & {

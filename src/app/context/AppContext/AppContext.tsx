@@ -6,10 +6,14 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export const AppProvider = ({
   username,
+  mode,
   hiscores,
   children,
 }: AppProviderProps) => {
-  const value = useMemo(() => ({ username, hiscores }), [username, hiscores]);
+  const value = useMemo(
+    () => ({ username, mode, hiscores }),
+    [username, mode, hiscores],
+  );
 
   return <AppContext value={value}>{children}</AppContext>;
 };

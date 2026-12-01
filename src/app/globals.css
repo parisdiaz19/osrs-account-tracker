@@ -36,3 +36,16 @@ body {
   color: var(--color-interface-text);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
+
+main {
+  max-width: 1920px;
+  margin: auto;
+}
+
+h3 {
+  font-size: 2rem;
+}
+
+h4 {
+  font-size: 1.5rem;
+}
