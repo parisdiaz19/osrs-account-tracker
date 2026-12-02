@@ -5,3 +5,6 @@ export * from "./ProgressBar";
 export * from "./Spinner";
 export * from "./PlayerHeader";
 export * from "./Resources";
+export * from "./ErrorBoundary";
+export * from "./CharacterFrame";
+export * from "./Tabs";

@@ -44,11 +44,11 @@ export const PlayerHeader = ({
   const overall = hiscores.skills[0];
 
   return (
-    <header className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-zinc-900/80 p-4 shadow-lg sm:flex-row sm:items-center sm:p-5">
+    <header className="stone-frame flex flex-col gap-4 bg-stone p-4 sm:flex-row sm:items-center">
       <div className="flex min-w-0 items-center gap-4">
         {mode !== "regular" && (
           <div
-            className={`grid size-12 shrink-0 place-items-center rounded-xl bg-black ring-2 sm:size-14 ${style.ring}`}
+            className={`grid size-12 shrink-0 place-items-center rounded-md bg-stone-shadow ring-2 sm:size-14 ${style.ring}`}
           >
             <Image
               src={`/icons/${mode}.png`}
@@ -61,7 +61,7 @@ export const PlayerHeader = ({
         )}
 
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="truncate text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <h2 className="truncate text-xl font-bold text-yellow sm:text-2xl">
             {username}
           </h2>
           <span
@@ -72,14 +72,14 @@ export const PlayerHeader = ({
         </div>
       </div>
 
-      <dl className="flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-4 sm:ml-auto sm:flex-nowrap sm:border-0 sm:pt-0 sm:text-right">
+      <dl className="flex flex-wrap gap-x-6 gap-y-3 border-t border-stone-highlight pt-4 sm:ml-auto sm:flex-nowrap sm:border-0 sm:pt-0 sm:text-right">
         {[
           { label: "Total level", value: overall.level },
           { label: "Total XP", value: overall.xp },
           { label: "Rank", value: overall.rank },
         ].map(({ label, value }) => (
           <div key={label}>
-            <dt className="text-xs uppercase tracking-wide text-zinc-400">
+            <dt className="text-xs uppercase tracking-wide text-chat-stone">
               {label}
             </dt>
             <dd className="text-lg font-semibold tabular-nums text-white sm:text-xl">
