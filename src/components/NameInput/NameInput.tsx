@@ -13,7 +13,7 @@ export const NameInput = ({
   return (
     <Form
       action="/"
-      className="flex justify-center m-auto max-w-sm flex-col gap-3"
+      className="mx-auto flex w-full max-w-xl flex-col gap-2 sm:flex-row"
     >
       <label htmlFor="player" className="sr-only">
         OSRS username
@@ -25,11 +25,11 @@ export const NameInput = ({
         defaultValue={defaultValue}
         placeholder="Enter your osrs username"
         required
-        className="rounded border border-stone-highlight bg-stone px-3 py-2"
+        className="stone-frame min-w-0 flex-1 bg-stone px-3 py-2 placeholder:text-chat-stone focus-visible:outline-2 focus-visible:outline-yellow max-sm:flex-none"
       />
       <button
         type="submit"
-        className="rounded bg-gold px-4 py-2 font-medium text-black hover:bg-yellow"
+        className="stone-frame cursor-pointer whitespace-nowrap bg-gold px-5 py-2 font-medium text-black hover:bg-yellow focus-visible:outline-2 focus-visible:outline-yellow"
       >
         Look up player
       </button>

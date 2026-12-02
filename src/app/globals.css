@@ -31,6 +31,16 @@
   --font-display: var(--font-runescape-bold);
 }
 
+/* Raised stone border, like the in-game interfaces */
+@utility stone-frame {
+  overflow: hidden;
+  border: 2px solid;
+  border-color: var(--color-stone-highlight) var(--color-stone-shadow)
+    var(--color-stone-shadow) var(--color-stone-highlight);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--color-black);
+}
+
 body {
   background: var(--color-background);
   color: var(--color-interface-text);
@@ -42,10 +52,12 @@ main {
   margin: auto;
 }
 
-h3 {
-  font-size: 2rem;
-}
+@layer base {
+  h3 {
+    font-size: 2rem;
+  }
 
-h4 {
-  font-size: 1.5rem;
+  h4 {
+    font-size: 1.5rem;
+  }
 }

@@ -4,7 +4,7 @@ import { Hiscores } from "./types/highscores.types";
 export const isMode = (value: unknown): value is Mode =>
   MODES.some((mode) => mode.value === value);
 
-const fetchJson = async <Data>(
+export const fetchJson = async <Data>(
   url: string,
   options?: RequestInit,
 ): Promise<Data> => {

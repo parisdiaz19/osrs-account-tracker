@@ -6,8 +6,8 @@ export const ActivityCard = ({ name, rank, score }: ActivityCardProps) => {
   const iconSrc = isClueActivity ? getClueIconSrc(name) : getBossIconSrc(name);
 
   return (
-    <tr className="border-b border-stone-highlight bg-panel">
-      <td className="p-3.5">
+    <tr className="border-t border-stone bg-panel">
+      <td className="px-3 py-2">
         <span className="flex items-center gap-2">
           {iconSrc && (
             <img
@@ -15,16 +15,18 @@ export const ActivityCard = ({ name, rank, score }: ActivityCardProps) => {
               alt=""
               width={20}
               height={20}
-              className={
-                isClueActivity ? "[image-rendering:pixelated]" : undefined
-              }
+              // Some activities have no icon file
+              onError={(event) => {
+                event.currentTarget.style.visibility = "hidden";
+              }}
+              className={`size-5 shrink-0 object-contain ${isClueActivity ? "[image-rendering:pixelated]" : ""}`}
             />
           )}
           {name}
         </span>
       </td>
-      <td className="p-3.5 text-right tabular-nums">{formatStat(rank)}</td>
-      <td className="p-3.5 text-right tabular-nums">{formatStat(score)}</td>
+      <td className="px-3 py-2 text-right tabular-nums text-chat-stone">{formatStat(rank)}</td>
+      <td className="px-3 py-2 text-right tabular-nums text-white">{formatStat(score)}</td>
     </tr>
   );
 };

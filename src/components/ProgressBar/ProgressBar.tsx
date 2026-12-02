@@ -15,7 +15,7 @@ export const ProgressBar = ({ progress, label, tooltip }: ProgressBarProps) => {
         aria-valuenow={Math.round(progress)}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="h-1.5 w-full overflow-hidden rounded-full bg-gray-400 cursor-pointer"
+        className="h-2 w-full overflow-hidden rounded-sm bg-stone-shadow"
       >
         <div className="h-full bg-green" style={{ width: `${progress}%` }} />
       </div>
