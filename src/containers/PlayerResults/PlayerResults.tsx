@@ -3,13 +3,17 @@ import { detectMode } from "@/lib";
 import { after } from "next/server";
 import { saveSnapshot } from "@/db/snapshot";
 import { PlayerContainer } from "../PlayerContainer";
+import { getPlayerAccount } from "@/lib/account";
 
 type PlayerResultsProps = {
   player: string;
 };
 
 export const PlayerResults = async ({ player }: PlayerResultsProps) => {
-  const result = await detectMode(player);
+  const [result, account] = await Promise.all([
+    detectMode(player),
+    getPlayerAccount(player),
+  ]);
 
   // Check if result is invalid or not existing
   if (!result) {
@@ -27,7 +31,7 @@ export const PlayerResults = async ({ player }: PlayerResultsProps) => {
 
   return (
     <AppProvider name={player} mode={mode} hiscores={hiscores}>
-      <PlayerContainer />
+      <PlayerContainer account={account} />
     </AppProvider>
   );
 };

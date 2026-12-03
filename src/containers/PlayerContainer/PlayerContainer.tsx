@@ -10,8 +10,13 @@ import {
 } from "@/components";
 import { ActivityCard } from "@/components/ActivityCard";
 import { SkillCard } from "@/components/SkillCard";
+import { AccountResult } from "@/lib/account";
 import { isClue } from "@/lib/constants";
 import dynamic from "next/dynamic";
+
+export interface PlayerContainerProps {
+  account: AccountResult;
+}
 
 const CharacterViewer = dynamic(
   () =>
@@ -28,7 +33,7 @@ const CharacterViewer = dynamic(
   },
 );
 
-export const PlayerContainer = () => {
+export const PlayerContainer = ({ account }: PlayerContainerProps) => {
   const { hiscores, mode, name } = useAppContext();
   const modelUrl = `/api/players/${encodeURIComponent(name)}/model`;
 
@@ -85,7 +90,12 @@ export const PlayerContainer = () => {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
-      <PlayerHeader username={name} mode={mode} hiscores={hiscores} />
+      <PlayerHeader
+        account={account}
+        username={name}
+        mode={mode}
+        hiscores={hiscores}
+      />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <aside
           aria-label="Character"

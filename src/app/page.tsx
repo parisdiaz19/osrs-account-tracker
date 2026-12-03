@@ -32,12 +32,9 @@ const PlayerSection = async ({ searchParams }: HomeProps) => {
 export default function Home({ searchParams }: HomeProps) {
   return (
     <main className="flex flex-col gap-8 p-4">
-      {/* your hero/header block stays here, unchanged */}
-
       <Suspense fallback={<NameInput />}>
         <PlayerSection searchParams={searchParams} />
       </Suspense>
-
       <Resources />
     </main>
   );

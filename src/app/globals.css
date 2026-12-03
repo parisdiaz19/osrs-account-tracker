@@ -51,13 +51,3 @@ main {
   max-width: 1920px;
   margin: auto;
 }
-
-@layer base {
-  h3 {
-    font-size: 2rem;
-  }
-
-  h4 {
-    font-size: 1.5rem;
-  }
-}
