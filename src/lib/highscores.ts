@@ -1,4 +1,4 @@
-import { BASE_URL, Mode, MODES } from "./constants";
+import { BASE_URL, isClue, Mode, MODES } from "./constants";
 import { Hiscores } from "./types/highscores.types";
 
 export const isMode = (value: unknown): value is Mode =>
@@ -26,6 +26,16 @@ export const getHiscores = (
 
   // Cache for 5 minutes so page reloads don't hit Jagex every time.
   return fetchJson<Hiscores>(url, { next: { revalidate: 300 } });
+};
+
+export const groupHiscores = ({ skills, activities }: Hiscores) => {
+  const ranked = activities.filter((activity) => activity.score > 0);
+
+  return {
+    skills: skills.filter((skill) => skill.name !== "Overall"),
+    clues: ranked.filter((activity) => isClue(activity.name)),
+    activities: ranked.filter((activity) => !isClue(activity.name)),
+  };
 };
 
 // Most specific first. Use whatever your Mode values are actually called

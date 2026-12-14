@@ -4,15 +4,12 @@ import { AppContextValue, AppProviderProps } from "./AppContext.types";
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-export const AppProvider = ({
-  name,
-  mode,
-  hiscores,
-  children,
-}: AppProviderProps) => {
+import { groupHiscores } from "@/lib/highscores";
+
+export const AppProvider = ({ player, children }: AppProviderProps) => {
   const value = useMemo(
-    () => ({ name, mode, hiscores }),
-    [name, mode, hiscores],
+    () => ({ ...player, ...groupHiscores(player.hiscores) }),
+    [player],
   );
 
   return <AppContext value={value}>{children}</AppContext>;
