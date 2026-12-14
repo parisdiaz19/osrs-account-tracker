@@ -3,19 +3,14 @@ import { useAppContext } from "@/app/context/AppContext/AppContext";
 import {
   CharacterFrame,
   ErrorBoundary,
-  HiscoreTable,
   PlayerHeader,
-  Tabs,
-  type Tab,
+  PlayerNav,
 } from "@/components";
-import { ActivityCard } from "@/components/ActivityCard";
-import { SkillCard } from "@/components/SkillCard";
-import { AccountResult } from "@/lib/account";
-import { isClue } from "@/lib/constants";
 import dynamic from "next/dynamic";
+import type { ReactNode } from "react";
 
 export interface PlayerContainerProps {
-  account: AccountResult;
+  children: ReactNode;
 }
 
 const CharacterViewer = dynamic(
@@ -33,60 +28,9 @@ const CharacterViewer = dynamic(
   },
 );
 
-export const PlayerContainer = ({ account }: PlayerContainerProps) => {
-  const { hiscores, mode, name } = useAppContext();
+export const PlayerContainer = ({ children }: PlayerContainerProps) => {
+  const { hiscores, mode, name, account } = useAppContext();
   const modelUrl = `/api/players/${encodeURIComponent(name)}/model`;
-
-  // "Overall" is already shown in the header
-  const skills = hiscores.skills.filter((skill) => skill.name !== "Overall");
-  const ranked = hiscores.activities.filter((activity) => activity.score > 0);
-  const clues = ranked.filter((activity) => isClue(activity.name));
-  const activities = ranked.filter((activity) => !isClue(activity.name));
-
-  const tabs: Tab[] = [
-    {
-      id: "skills",
-      label: "Skills",
-      content: (
-        <ul className="grid grid-cols-2 gap-2 md:grid-cols-3">
-          {skills.map((skill) => (
-            <SkillCard key={skill.id} {...skill} />
-          ))}
-        </ul>
-      ),
-    },
-  ];
-
-  if (clues.length > 0) {
-    tabs.push({
-      id: "clues",
-      label: "Clues",
-      content: (
-        <HiscoreTable caption="Clues" columns={["Clue Tier", "Rank", "Score"]}>
-          {clues.map((activity) => (
-            <ActivityCard key={activity.id} {...activity} />
-          ))}
-        </HiscoreTable>
-      ),
-    });
-  }
-
-  if (activities.length > 0) {
-    tabs.push({
-      id: "activities",
-      label: "Activities",
-      content: (
-        <HiscoreTable
-          caption="Activities"
-          columns={["Activity", "Rank", "Score"]}
-        >
-          {activities.map((activity) => (
-            <ActivityCard key={activity.id} {...activity} />
-          ))}
-        </HiscoreTable>
-      ),
-    });
-  }
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
@@ -112,7 +56,10 @@ export const PlayerContainer = ({ account }: PlayerContainerProps) => {
             <CharacterViewer modelUrl={modelUrl} username={name} />
           </ErrorBoundary>
         </aside>
-        <Tabs label="Player stats" tabs={tabs} />
+        <div className="flex min-w-0 flex-col gap-3 self-start">
+          <PlayerNav username={name} />
+          {children}
+        </div>
       </div>
     </div>
   );

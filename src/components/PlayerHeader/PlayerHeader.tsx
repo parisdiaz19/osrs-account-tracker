@@ -58,12 +58,7 @@ export const PlayerHeader = ({
   ];
 
   if (account.status === "found") {
-    const { quests, clan } = account.data;
-
-    stats.push({
-      label: "Quest points",
-      value: `${quests.earnedPoints} / ${quests.totalPoints}`,
-    });
+    const { clan } = account.data;
 
     if (clan) {
       stats.push({ label: "Clan", value: clan.name });

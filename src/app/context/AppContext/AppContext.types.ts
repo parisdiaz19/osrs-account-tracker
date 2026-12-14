@@ -1,10 +1,17 @@
-import { DetectedAccount } from "@/lib";
+import { DetectedAccount, groupHiscores } from "@/lib";
+import {
+  AccountResult,
+  CombatAchievementsResult,
+  QuestsResult,
+} from "@/lib/account";
 import { ReactNode } from "react";
 
-export type AppContextValue = DetectedAccount & {
-  name: string;
+export type PlayerData = DetectedAccount & {
+  account: AccountResult;
+  quests: Promise<QuestsResult>;
+  combatAchievements: Promise<CombatAchievementsResult>;
 };
 
-export type AppProviderProps = AppContextValue & {
-  children: ReactNode;
-};
+export type AppContextValue = PlayerData & ReturnType<typeof groupHiscores>;
+
+export type AppProviderProps = { player: PlayerData; children: ReactNode };

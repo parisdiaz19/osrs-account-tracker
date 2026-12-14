@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SideNav } from "@/components";
 
 const runescape = localFont({
   src: "../fonts/runescape.ttf",
@@ -22,7 +23,7 @@ const runescapeBold = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "OSRS Ironman Tracker",
+  title: "GnomeTracker: An OSRS Account Tracker",
   description: "Track skills and goals for an Old School RuneScape ironman.",
 };
 
@@ -32,7 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${runescape.variable} ${runescapeSmall.variable} ${runescapeBold.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex">
+        <SideNav />
+        {children}
+      </body>
     </html>
   );
 }

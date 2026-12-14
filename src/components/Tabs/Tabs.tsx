@@ -7,11 +7,15 @@ import {
   type ReactNode,
 } from "react";
 
-export type Tab = { id: string; label: string; content: ReactNode };
+export type Tab = {
+  id: string;
+  label: string;
+  content: ReactNode;
+};
 
-type TabsProps = { label: string; tabs: Tab[] };
+type TabsProps = { label: string; type?: "button" | "dropdown"; tabs: Tab[] };
 
-export const Tabs = ({ label, tabs }: TabsProps) => {
+export const Tabs = ({ label, type = "button", tabs }: TabsProps) => {
   const baseId = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [activeId, setActiveId] = useState(tabs[0]?.id);
@@ -39,6 +43,27 @@ export const Tabs = ({ label, tabs }: TabsProps) => {
     setActiveId(tabs[target].id);
     buttons.current[target]?.focus();
   };
+
+  if (type === "dropdown") {
+    return (
+      <div className="flex min-w-0 flex-col gap-3 self-start">
+        <select
+          aria-label={label}
+          value={active.id}
+          onChange={(event) => setActiveId(event.target.value)}
+          className="stone-frame w-full max-w-sm cursor-pointer bg-stone px-3 py-2 font-display text-white focus-visible:outline-2 focus-visible:outline-yellow"
+        >
+          {tabs.map((tab) => (
+            <option key={tab.id} value={tab.id} className="bg-stone text-white">
+              {tab.label}
+            </option>
+          ))}
+        </select>
+
+        <div>{active.content}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-w-0 flex-col gap-3 self-start">

@@ -8,7 +8,7 @@ export async function GET(_request: Request, { params }: Context) {
 
   switch (result.status) {
     case "found":
-      return result.data;
+      return Response.json(result.data);
     case "missing":
       return Response.json({ error: "No account" }, { status: 404 });
     case "unavailable":

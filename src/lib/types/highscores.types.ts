@@ -1,3 +1,5 @@
+import { Account, AccountResult } from "../account";
+
 export type Skill = {
   id: number;
   name: string;
@@ -16,4 +18,5 @@ export type Activity = {
 export type Hiscores = {
   skills: Skill[];
   activities: Activity[];
+  account: Account;
 };

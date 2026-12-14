@@ -1,15 +1,30 @@
 import { AppProvider } from "@/app/context";
 import { detectMode } from "@/lib";
-import { after } from "next/server";
+import { after, connection } from "next/server";
+import type { ReactNode } from "react";
 import { saveSnapshot } from "@/db/snapshot";
 import { PlayerContainer } from "../PlayerContainer";
-import { getPlayerAccount } from "@/lib/account";
+import {
+  getPlayerAccount,
+  getPlayerCombatAchievements,
+  getPlayerQuests,
+} from "@/lib/account";
 
 type PlayerResultsProps = {
   player: string;
+  children: ReactNode;
 };
 
-export const PlayerResults = async ({ player }: PlayerResultsProps) => {
+export const PlayerResults = async ({
+  player,
+  children,
+}: PlayerResultsProps) => {
+  // Wait for a real visit, so prerendering never saves a snapshot
+  await connection();
+
+  const quests = getPlayerQuests(player);
+  const combatAchievements = getPlayerCombatAchievements(player);
+
   const [result, account] = await Promise.all([
     detectMode(player),
     getPlayerAccount(player),
@@ -30,8 +45,8 @@ export const PlayerResults = async ({ player }: PlayerResultsProps) => {
   );
 
   return (
-    <AppProvider name={player} mode={mode} hiscores={hiscores}>
-      <PlayerContainer account={account} />
+    <AppProvider player={{ ...result, account, quests, combatAchievements }}>
+      <PlayerContainer>{children}</PlayerContainer>
     </AppProvider>
   );
 };
